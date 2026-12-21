@@ -1,0 +1,58 @@
+# @raiton/kit-commerce
+
+Catalogue, cart, checkout, orders, inventory, shipping, returns, promotions and taxes.
+
+## Install
+
+```bash
+bun add @raiton/kit-commerce
+bunx raiton kit-commerce init --capabilities catalog,cart,checkout,orders,inventory,shipping,returns,promotions,taxes
+```
+
+## Minimal usage
+
+```ts
+COMMERCE_NOT_IMPLEMENTED
+```
+
+## Capabilities
+
+- `foundation` — Kernel, configuration, adapter, plugin, diagnostic, CLI, audit and events.
+- `catalog` — Products, variants, categories, attributes, media and publication.
+- `cart` (requires catalog) — Carts, lines, quantities, pricing, promotions and persistence.
+- `checkout` (requires cart) — Checkout flow, addresses, shipping, payment and confirmation.
+- `orders` (requires checkout) — Orders, lines, statuses, cancellations and history.
+- `inventory` (requires catalog) — Stock, reservations, thresholds, restock and synchronization.
+- `shipping` (requires orders) — Options, carriers, parcels, tracking and delivery.
+- `returns` (requires orders) — Returns, refunds, exchanges and reasons.
+- `promotions` (requires cart) — Codes, rules, discounts, limits and incompatibilities.
+- `taxes` (requires checkout) — VAT, local taxes, exemptions and destination-based calculation.
+
+## Surfaces
+
+- REST: guarded controller `/...` + `COMMERCE_HTTP_CONTRACTS`, public `/commerce/health`.
+- CQRS: one command/query and handler per action (`commerce.*`).
+- GraphQL: optional guarded resolver delegating to the same services.
+- MCP: `commerce.*` tools per capability with scopes; agent tools alias.
+- Studio: `COMMERCE_STUDIO_RESOURCES`.
+- CLI: `raiton kit-commerce init|seed|doctor|capabilities|generate`.
+- Jobs: `COMMERCE_JOBS`, `planKitCommerceJobs(config)`.
+- Persistence: `KitCommerceAdapter`, `MemoryKitCommerceAdapter`, `planPersistence`, `writePersistence`.
+
+## Rules
+
+- Fail closed on invalid configuration, missing capabilities/dependencies/secrets, incomplete adapters and authorization.
+- Never cross tenant boundaries; foreign and absent records return not-found.
+- Use action dispatch or explicit service methods through the kernel; surfaces delegate to the same services.
+- No secret or unnecessary PII in events, audit metadata, errors or CLI output.
+- Optional `@raiton/*` peers are injected through hooks; never statically imported.
+
+## Errors
+
+Stable `COMMERCE_*` codes with French default messages, HTTP statuses and docs links: see `docs/errors.md` and `docs/errors.fr.md`.
+
+## Docs
+
+- `README.md` (English) and `README.fr.md` (French)
+- `docs/errors.md` / `docs/errors.fr.md`
+- `AGENTS.md`
