@@ -5,8 +5,8 @@
 > Catalogue, cart, checkout, orders, inventory, shipping, returns, promotions and taxes.
 
 **Family**: Domain Kits  
-**Target framework**: Raiton `6.22.0-beta.48`  
-**Package version**: `0.1.0-beta.1`
+**Target framework**: Raiton `6.23.2-beta.51`  
+**Package version**: `0.1.0-beta.2`
 
 ## Quick start
 

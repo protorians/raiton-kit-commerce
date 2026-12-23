@@ -3,6 +3,7 @@ import {Arg, GqlContext, GqlCurrentUser, Mutation, Query, Resolver} from "raiton
 import {Authenticate} from "raiton/auth"
 import {t} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
+import {Hookable} from "raiton/framework"
 import {KitCommerceRuntime} from "../kernel.ts"
 import {requestContext} from "../controllers/commerce.controller.ts"
 import {COMMERCE_ERRORS, CommerceError} from "../errors.ts"
@@ -25,6 +26,7 @@ function requirePrincipal(principal: AuthPrincipal | null): AuthPrincipal {
  * Optional GraphQL surface. Every field delegates to the same kernel service
  * and guards as REST/MCP, without duplicating business rules.
  */
+@Hookable()
 @Resolver("CommerceQuery")
 @Authenticate("jwt")
 export class KitCommerceGraphQLResolver {

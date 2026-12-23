@@ -249,7 +249,7 @@ describe("kernel lifecycle and health", () => {
     expect(health.adapter).toBe("memory")
     expect(health.capabilities).toEqual([...CAPABILITIES])
     expect(health.checks.find(check => check.name === "catalog")?.status).toBe("pass")
-    expect((await kitCommerceHealth(kernel)).adapterVersion).toBe("0.1.0")
+    expect((await kitCommerceHealth(kernel)).adapterVersion).toBe("0.1.0-beta.2")
   })
 
   it("provides a deterministic clock and runtime require", () => {

@@ -67,7 +67,7 @@ export abstract class KitCommerceDomainCommand extends RaitonCommand {
 export class InitCommand extends KitCommerceDomainCommand {
   readonly name = "init"
   readonly description = "Configure @raiton/kit-commerce dans une application Raiton"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const parent = this.commerceParent
@@ -94,7 +94,7 @@ export class InitCommand extends KitCommerceDomainCommand {
 export class SeedCommand extends KitCommerceDomainCommand {
   readonly name = "seed"
   readonly description = "Charge un catalogue de démonstration (produit, variante, stock, taxe, livraison)"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const parent = this.commerceParent
@@ -111,7 +111,7 @@ export class SeedCommand extends KitCommerceDomainCommand {
 export class DoctorCommand extends KitCommerceDomainCommand {
   readonly name = "doctor"
   readonly description = "Diagnostique le stock, les taxes, les checkouts et les dépendances"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const parent = this.commerceParent
@@ -128,7 +128,7 @@ export class DoctorCommand extends KitCommerceDomainCommand {
 export class CapabilitiesCommand extends KitCommerceDomainCommand {
   readonly name = "capabilities"
   readonly description = "Liste les capacités commerce et leur activation"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const parent = this.commerceParent
@@ -143,7 +143,7 @@ export class CapabilitiesCommand extends KitCommerceDomainCommand {
 export class GenerateCommand extends KitCommerceDomainCommand {
   readonly name = "generate"
   readonly description = "Génère les artefacts de persistance ORM-agnostiques"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const parent = this.commerceParent
@@ -166,7 +166,7 @@ const DOMAIN_COMMANDS = [InitCommand, SeedCommand, DoctorCommand, CapabilitiesCo
 export default class KitCommerceCommand extends KitCommerceDomainCommand {
   readonly name = "kit-commerce"
   readonly description = "Commerce (@raiton/kit-commerce)"
-  readonly version = "0.1.0"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const parent = this.commerceParent

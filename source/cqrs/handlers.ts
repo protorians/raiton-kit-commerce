@@ -1,5 +1,6 @@
 import "reflect-metadata"
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {KitCommerceRuntime, type KitCommerceKernel} from "../kernel.ts"
 import type {CommerceContext, OrderStatus, ShipmentStatus, EntityStatus, PromotionStatus, ReturnStatus} from "../types.ts"
 import * as C from "./contracts.ts"
@@ -25,6 +26,7 @@ function paginate<T>(items: T[], payload: Record<string, any>): {items: T[]; tot
 
 // --- Catalog ---------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CatalogCreateProductCommand)
 export class CatalogCreateProductHandler {
   async handle(message: any) {
@@ -32,6 +34,7 @@ export class CatalogCreateProductHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CatalogUpdateProductCommand)
 export class CatalogUpdateProductHandler {
   async handle(message: any) {
@@ -40,6 +43,7 @@ export class CatalogUpdateProductHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CatalogPublishProductCommand)
 export class CatalogPublishProductHandler {
   async handle(message: any) {
@@ -48,6 +52,7 @@ export class CatalogPublishProductHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.CatalogListProductsQuery)
 export class CatalogListProductsHandler {
   async handle(message: any) {
@@ -61,6 +66,7 @@ export class CatalogListProductsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.CatalogGetProductQuery)
 export class CatalogGetProductHandler {
   async handle(message: any) {
@@ -71,6 +77,7 @@ export class CatalogGetProductHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CatalogCreateVariantCommand)
 export class CatalogCreateVariantHandler {
   async handle(message: any) {
@@ -88,6 +95,7 @@ export class CatalogCreateVariantHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CatalogUpdateVariantCommand)
 export class CatalogUpdateVariantHandler {
   async handle(message: any) {
@@ -95,6 +103,7 @@ export class CatalogUpdateVariantHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.CatalogListVariantsQuery)
 export class CatalogListVariantsHandler {
   async handle(message: any) {
@@ -108,6 +117,7 @@ export class CatalogListVariantsHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CatalogCreateCategoryCommand)
 export class CatalogCreateCategoryHandler {
   async handle(message: any) {
@@ -115,6 +125,7 @@ export class CatalogCreateCategoryHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CatalogUpdateCategoryCommand)
 export class CatalogUpdateCategoryHandler {
   async handle(message: any) {
@@ -122,6 +133,7 @@ export class CatalogUpdateCategoryHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.CatalogListCategoriesQuery)
 export class CatalogListCategoriesHandler {
   async handle(message: any) {
@@ -135,6 +147,7 @@ export class CatalogListCategoriesHandler {
 
 // --- Inventory -------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.InventoryRestockCommand)
 export class InventoryRestockHandler {
   async handle(message: any) {
@@ -148,6 +161,7 @@ export class InventoryRestockHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.InventoryReserveCommand)
 export class InventoryReserveHandler {
   async handle(message: any) {
@@ -163,6 +177,7 @@ export class InventoryReserveHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.InventoryReleaseCommand)
 export class InventoryReleaseHandler {
   async handle(message: any) {
@@ -170,6 +185,7 @@ export class InventoryReleaseHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.InventoryListQuery)
 export class InventoryListHandler {
   async handle(message: any) {
@@ -184,6 +200,7 @@ export class InventoryListHandler {
 
 // --- Promotions ------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.PromotionCreateCommand)
 export class PromotionCreateHandler {
   async handle(message: any) {
@@ -191,6 +208,7 @@ export class PromotionCreateHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.PromotionUpdateCommand)
 export class PromotionUpdateHandler {
   async handle(message: any) {
@@ -198,6 +216,7 @@ export class PromotionUpdateHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.PromotionListQuery)
 export class PromotionListHandler {
   async handle(message: any) {
@@ -208,6 +227,7 @@ export class PromotionListHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.PromotionGetQuery)
 export class PromotionGetHandler {
   async handle(message: any) {
@@ -227,6 +247,7 @@ export class PromotionGetHandler {
 
 // --- Cart ------------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CartCreateCommand)
 export class CartCreateHandler {
   async handle(message: any) {
@@ -234,6 +255,7 @@ export class CartCreateHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.CartGetQuery)
 export class CartGetHandler {
   async handle(message: any) {
@@ -241,6 +263,7 @@ export class CartGetHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CartAddLineCommand)
 export class CartAddLineHandler {
   async handle(message: any) {
@@ -249,6 +272,7 @@ export class CartAddLineHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CartUpdateLineCommand)
 export class CartUpdateLineHandler {
   async handle(message: any) {
@@ -257,6 +281,7 @@ export class CartUpdateLineHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CartRemoveLineCommand)
 export class CartRemoveLineHandler {
   async handle(message: any) {
@@ -265,6 +290,7 @@ export class CartRemoveLineHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CartMergeCommand)
 export class CartMergeHandler {
   async handle(message: any) {
@@ -273,6 +299,7 @@ export class CartMergeHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CartApplyPromotionCommand)
 export class CartApplyPromotionHandler {
   async handle(message: any) {
@@ -281,6 +308,7 @@ export class CartApplyPromotionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CartRemovePromotionCommand)
 export class CartRemovePromotionHandler {
   async handle(message: any) {
@@ -291,6 +319,7 @@ export class CartRemovePromotionHandler {
 
 // --- Taxes -----------------------------------------------------------------
 
+@Hookable()
 @QueryHandler(C.TaxQuoteQuery)
 export class TaxQuoteHandler {
   async handle(message: any) {
@@ -304,6 +333,7 @@ export class TaxQuoteHandler {
 
 // --- Checkout --------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.CheckoutStartCommand)
 export class CheckoutStartHandler {
   async handle(message: any) {
@@ -319,6 +349,7 @@ export class CheckoutStartHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CheckoutConfirmCommand)
 export class CheckoutConfirmHandler {
   async handle(message: any) {
@@ -329,6 +360,7 @@ export class CheckoutConfirmHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CheckoutCancelCommand)
 export class CheckoutCancelHandler {
   async handle(message: any) {
@@ -337,6 +369,7 @@ export class CheckoutCancelHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.CheckoutGetQuery)
 export class CheckoutGetHandler {
   async handle(message: any) {
@@ -346,6 +379,7 @@ export class CheckoutGetHandler {
 
 // --- Orders ----------------------------------------------------------------
 
+@Hookable()
 @QueryHandler(C.OrderListQuery)
 export class OrderListHandler {
   async handle(message: any) {
@@ -359,6 +393,7 @@ export class OrderListHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.OrderGetQuery)
 export class OrderGetHandler {
   async handle(message: any) {
@@ -366,6 +401,7 @@ export class OrderGetHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.OrderCancelCommand)
 export class OrderCancelHandler {
   async handle(message: any) {
@@ -375,6 +411,7 @@ export class OrderCancelHandler {
 
 // --- Shipping --------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.ShipmentCreateCommand)
 export class ShipmentCreateHandler {
   async handle(message: any) {
@@ -387,6 +424,7 @@ export class ShipmentCreateHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ShipmentUpdateCommand)
 export class ShipmentUpdateHandler {
   async handle(message: any) {
@@ -399,6 +437,7 @@ export class ShipmentUpdateHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ShipmentTrackQuery)
 export class ShipmentTrackHandler {
   async handle(message: any) {
@@ -410,6 +449,7 @@ export class ShipmentTrackHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ShipmentListQuery)
 export class ShipmentListHandler {
   async handle(message: any) {
@@ -423,6 +463,7 @@ export class ShipmentListHandler {
 
 // --- Returns ---------------------------------------------------------------
 
+@Hookable()
 @CommandHandler(C.ReturnRequestCommand)
 export class ReturnRequestHandler {
   async handle(message: any) {
@@ -434,6 +475,7 @@ export class ReturnRequestHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReturnApproveCommand)
 export class ReturnApproveHandler {
   async handle(message: any) {
@@ -442,6 +484,7 @@ export class ReturnApproveHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReturnRejectCommand)
 export class ReturnRejectHandler {
   async handle(message: any) {
@@ -450,6 +493,7 @@ export class ReturnRejectHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ReturnReceiveCommand)
 export class ReturnReceiveHandler {
   async handle(message: any) {
@@ -460,6 +504,7 @@ export class ReturnReceiveHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ReturnGetQuery)
 export class ReturnGetHandler {
   async handle(message: any) {
@@ -467,6 +512,7 @@ export class ReturnGetHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ReturnListQuery)
 export class ReturnListHandler {
   async handle(message: any) {
@@ -480,6 +526,7 @@ export class ReturnListHandler {
 
 // --- Health ----------------------------------------------------------------
 
+@Hookable()
 @QueryHandler(C.CommerceHealthQuery)
 export class CommerceHealthHandler {
   async handle() {

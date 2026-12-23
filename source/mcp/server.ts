@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {KitCommerceRuntime} from "../kernel.ts"
 import type {CommerceContext} from "../types.ts"
 
@@ -19,9 +19,10 @@ function dataOf(data: any): Record<string, any> {
  * MCP tools of @raiton/kit-commerce. Every tool declares its scope and
  * delegates to the exact same kernel services as REST, GraphQL and CLI.
  */
+@Hookable()
 @McpServer({
   name: "commerce",
-  version: "0.1.0",
+  version: "0.1.0-beta.2",
   description: "Commerce : catalogue, panier, checkout, commandes et retours.",
   path: "/__raiton/mcp/commerce",
   exposeDestructive: false,
